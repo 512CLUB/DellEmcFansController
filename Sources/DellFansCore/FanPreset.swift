@@ -1,6 +1,6 @@
 import Foundation
 
-public struct FanPreset: Identifiable, Equatable, Sendable {
+public struct FanPreset: Identifiable, Equatable, Encodable, Sendable {
     public let id: String
     public let name: String
     public let localizedSubtitle: String

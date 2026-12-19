@@ -24,6 +24,25 @@ swift test
 
 连接和调速设置保存在 `~/Library/Application Support/DellEmcFansController/config.json`。
 
+## 给 AI Agent 用的接口
+
+从 v1.0.3 开始，可以直接调用应用包里的可执行文件。它复用当前 macOS 用户在界面里保存的 iDRAC 配置，无需打开应用窗口。
+
+```bash
+app="/Applications/DellEmcFansController.app/Contents/MacOS/DellEmcFansController"
+"$app" --api info
+"$app" --api sensors
+"$app" --api presets
+"$app" --api set-all --allow-write 35
+"$app" --api set-fan --allow-write 2 40
+"$app" --api apply-preset --allow-write one-node-left
+"$app" --api auto --allow-write
+```
+
+每次调用会在 stdout 输出一行 JSON，包含 `apiVersion` 和 `ok`。失败时退出码为 1，JSON 里的 `error` 是机器可读的错误码。风扇编号为 1–6，转速为 10–100 的整数百分比，预设 ID 可通过 `presets` 查询。从源码调用时，可以用 `swift run DellEmcFansController --api info`。
+
+调速命令会将服务器切到手动模式。请让 Agent 串行下发调速命令，并在任务结束时调用 `auto`。如果写入返回 `ipmi_request_failed`，服务器可能已经切到手动模式或应用了部分设置，应检查服务器状态并视需要恢复自动模式。
+
 ## 赞赏
 
 如果这个小工具帮到了你，欢迎用微信扫码赞赏。谢谢！

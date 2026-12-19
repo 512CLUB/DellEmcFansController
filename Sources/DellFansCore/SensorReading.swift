@@ -1,6 +1,6 @@
 import Foundation
 
-public enum SensorCategory: String, CaseIterable, Identifiable, Sendable {
+public enum SensorCategory: String, CaseIterable, Identifiable, Encodable, Sendable {
     case all = "All"
     case temperature = "Temp"
     case fan = "RPM"
@@ -25,7 +25,7 @@ public enum SensorHealth: Equatable, Sendable {
     case unknown
 }
 
-public struct SensorReading: Identifiable, Equatable, Sendable {
+public struct SensorReading: Identifiable, Equatable, Encodable, Sendable {
     public let id: String
     public let name: String
     public let value: String

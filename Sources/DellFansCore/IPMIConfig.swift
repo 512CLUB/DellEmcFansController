@@ -136,14 +136,11 @@ public struct IPMIConfigStore: Sendable {
     }
 
     public func load() -> IPMIConfig {
-        guard let data = try? Data(contentsOf: fileURL) else {
-            return .default
-        }
-        let decoder = JSONDecoder()
-        guard let decoded = try? decoder.decode(IPMIConfig.self, from: data) else {
-            return .default
-        }
-        return decoded
+        (try? loadSaved()) ?? .default
+    }
+
+    public func loadSaved() throws -> IPMIConfig {
+        try JSONDecoder().decode(IPMIConfig.self, from: Data(contentsOf: fileURL))
     }
 
     public func save(_ config: IPMIConfig) throws {

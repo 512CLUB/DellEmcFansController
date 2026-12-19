@@ -74,7 +74,7 @@ final class AppViewModel: ObservableObject {
     private var consecutiveAutoRefreshFailures = 0
     private var isInitializing = true
 
-    static let appVersion = "1.0.2-macOS"
+    static let appVersion = "1.0.3-macOS"
     static let refreshIntervalOptions = [5, 10, 20, 30, 60]
 
     init(
