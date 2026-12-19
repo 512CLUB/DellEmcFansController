@@ -6,7 +6,7 @@
 
 ## 下载和使用
 
-1. 到 [Releases](https://github.com/512CLUB/DellEmcFansController/releases/latest) 下载 ZIP，解压后把应用拖进「应用程序」。支持 macOS 13 及以上，Apple Silicon 和 Intel 都能用。发布包用了临时签名，尚未经过 Apple 公证。
+1. 到 [Releases](https://github.com/512CLUB/DellEmcFansController/releases/latest) 下载 `.dmg`，双击打开，然后把应用图标拖到窗口里的「应用程序」。支持 macOS 13 及以上，Apple Silicon 和 Intel 都能用。发布包用了临时签名，尚未经过 Apple 公证。
 2. 在 Mac 上运行 `brew install ipmitool`。如果已经装过，也可以在应用里手动指定路径。
 3. 在服务器的 iDRAC 设置里开启 **IPMI over LAN**，然后在应用里填写 iDRAC 的 IP、用户名和密码。
 
